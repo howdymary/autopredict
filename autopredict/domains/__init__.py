@@ -50,6 +50,15 @@ from autopredict.domains.politics import (
 )
 from autopredict.domains.registry import DomainRegistry, domain_registry
 from autopredict.domains.router import RoutedSpecialistStrategy
+from autopredict.domains.sports import (
+    SportsDomainAdapter,
+    TennisSpecialistStrategy,
+    build_default_sports_model,
+    sports_calibration_examples,
+    sports_dataset,
+    sports_evaluation_examples,
+    sports_training_examples,
+)
 from autopredict.domains.weather import (
     WeatherDomainAdapter,
     WeatherSpecialistStrategy,
@@ -82,11 +91,14 @@ __all__ = [
     "QuestionConditionedExample",
     "QuestionConditionedLinearModel",
     "SpecialistOrderPolicy",
+    "SportsDomainAdapter",
+    "TennisSpecialistStrategy",
     "WeatherDomainAdapter",
     "WeatherSpecialistStrategy",
     "build_default_finance_model",
     "build_default_generic_model",
     "build_default_politics_model",
+    "build_default_sports_model",
     "build_default_weather_model",
     "build_domain_report_card",
     "domain_registry",
@@ -103,6 +115,10 @@ __all__ = [
     "politics_dataset",
     "politics_evaluation_examples",
     "politics_training_examples",
+    "sports_calibration_examples",
+    "sports_dataset",
+    "sports_evaluation_examples",
+    "sports_training_examples",
     "weather_calibration_examples",
     "weather_dataset",
     "weather_evaluation_examples",

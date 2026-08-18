@@ -6,12 +6,13 @@ from autopredict.domains.base import SpecialistOrderPolicy, snapshot_label
 from autopredict.domains.finance import FinanceSpecialistStrategy
 from autopredict.domains.generic import GenericSpecialistStrategy
 from autopredict.domains.politics import PoliticsSpecialistStrategy
+from autopredict.domains.sports import TennisSpecialistStrategy
 from autopredict.domains.weather import WeatherSpecialistStrategy
 from autopredict.prediction_market.types import MarketSignal, MarketSnapshot, StrategyContext
 
 
 class RoutedSpecialistStrategy:
-    """Route markets to finance, politics, or generic specialist strategies."""
+    """Route markets to finance, politics, weather, sports, or generic strategies."""
 
     name = "routed_specialist"
 
@@ -20,6 +21,7 @@ class RoutedSpecialistStrategy:
         self.finance = FinanceSpecialistStrategy(policy=self.policy)
         self.politics = PoliticsSpecialistStrategy(policy=self.policy)
         self.weather = WeatherSpecialistStrategy(policy=self.policy)
+        self.sports = TennisSpecialistStrategy(policy=self.policy)
         self.generic = GenericSpecialistStrategy(policy=self.policy)
 
     def generate_signal(
@@ -48,4 +50,6 @@ class RoutedSpecialistStrategy:
             return self.politics
         if domain == "weather":
             return self.weather
+        if domain == "sports" or category == "sports":
+            return self.sports
         return self.generic

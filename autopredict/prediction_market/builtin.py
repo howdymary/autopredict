@@ -11,6 +11,7 @@ def create_default_registry() -> StrategyRegistry:
     from autopredict.domains.finance import FinanceSpecialistStrategy
     from autopredict.domains.politics import PoliticsSpecialistStrategy
     from autopredict.domains.router import RoutedSpecialistStrategy
+    from autopredict.domains.sports import TennisSpecialistStrategy
     from autopredict.domains.weather import WeatherSpecialistStrategy
 
     registry = StrategyRegistry()
@@ -31,6 +32,12 @@ def create_default_registry() -> StrategyRegistry:
         factory=PoliticsSpecialistStrategy,
         description="Simple polling- and event-aware politics specialist heuristic.",
         tags=("domain", "politics", "phase2"),
+    )
+    registry.register(
+        "tennis_specialist",
+        factory=TennisSpecialistStrategy,
+        description="Live tennis match-state specialist for tennis event markets.",
+        tags=("domain", "sports", "phase2"),
     )
     registry.register(
         "routed_specialist",

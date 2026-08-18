@@ -2,6 +2,26 @@
 
 This example shows how to create a custom trading strategy by extending the AutoPredict agent.
 
+## Tennis Domain Specialist (observe-only)
+
+`tennis_agent.py` shows the other extension style: a **domain specialist** rather
+than a custom `ExecutionStrategy`. It builds a `sports` `DomainFeatureBundle` from
+live tennis match state (score, current server, break point, retirement status)
+and runs `TennisSpecialistStrategy` on a tennis event market.
+
+Vendor note: the `sports` domain and the Live Tennis API feed it consumes are
+contributed by the Live Tennis API team (https://livetennisapi.com), so they are
+vendor-authored — judge accordingly. Live Tennis API is a live-tennis DATA
+provider, not a market or execution venue. The default sports model is the
+production-safe market-implied no-edge model, so this walkthrough is observe-only:
+it prints a neutral forecast and a `HOLD` decision and places no orders. See
+[docs/DATASETS.md](../../docs/DATASETS.md#sports-live-tennis-data-source) for the
+endpoints, tiers, and break-point rule.
+
+```bash
+python examples/custom_strategy/run_tennis.py
+```
+
 ## Conservative Limit-Only Strategy
 
 This strategy NEVER uses market orders, always using limit orders to capture the spread.

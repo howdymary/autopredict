@@ -151,3 +151,45 @@ def politics_event_rows() -> tuple[dict[str, Any], ...]:
             "metadata": {"market_family": "elections", "regime": "debate_week"},
         },
     )
+
+
+def sports_match_state_rows() -> tuple[dict[str, Any], ...]:
+    base = datetime(2026, 8, 18, 13, 0, 0)
+    return (
+        {
+            "record_id": "match-101",
+            "observed_at": base,
+            "payload": {
+                "match_id": 101,
+                "tournament": "Test Open",
+                "tour": "atp",
+                "surface": "hard",
+                "status": "live",
+                "event_status": None,
+                "server": 1,
+                "points": ["30", "40"],
+                "is_tiebreak": False,
+                "break_point": True,
+                "win_probability_p1": 0.72,
+            },
+            "metadata": {"market_family": "tennis", "regime": "in_play"},
+        },
+        {
+            "record_id": "match-102",
+            "observed_at": base + timedelta(minutes=5),
+            "payload": {
+                "match_id": 102,
+                "tournament": "Test Open",
+                "tour": "wta",
+                "surface": "hard",
+                "status": "live",
+                "event_status": "Retired",
+                "server": None,
+                "points": [None, None],
+                "is_tiebreak": False,
+                "break_point": False,
+                "win_probability_p1": None,
+            },
+            "metadata": {"market_family": "tennis", "regime": "retirement"},
+        },
+    )
